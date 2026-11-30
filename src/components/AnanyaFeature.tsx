@@ -44,7 +44,7 @@ export function AnanyaFeature({ lang, link = false, as: Tag = "h2" }: { lang: La
                 <Image src="/photos/women-title.png" alt="" width={493} height={158} sizes="40vw" quality={85} className="relative mx-auto mt-[9%] h-auto w-[84%]" />
                 <div className="relative mt-6 min-h-0 flex-1">
                   <Image src="/photos/women-group.png" alt="" width={477} height={595} sizes="50vw" quality={85} className="absolute inset-0 size-full object-contain object-left-bottom" />
-                  <Image src="/photos/women-march.png" alt="" width={359} height={238} sizes="20vw" quality={85} className="absolute bottom-3 right-2 h-auto w-[30%]" />
+                  <Image src="/photos/women-march.png" alt="" width={359} height={238} sizes="20vw" quality={85} className="absolute bottom-3 right-2 hidden h-auto w-[30%] xl:block" />
                 </div>
               </div>
             </div>
