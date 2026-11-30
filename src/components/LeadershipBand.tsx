@@ -18,7 +18,9 @@ export function LeadershipBand({ lang, title, as: Tag = "h2", hide = [] }: { lan
     <section className="relative isolate overflow-hidden bg-navy text-ivory">
       {/* Phones: the photograph sits in its own block above the text so nobody is covered. From md up it is the full-bleed background. */}
       <Parallax amount={0.07} className="h-[20rem] md:absolute md:inset-0 md:-z-20 md:h-auto">
-        <Image src={ph.src} alt="" fill sizes="100vw" quality={85} className="object-cover" style={{ objectPosition: "50% 45%" }} />
+        {/* Sized with width and height, not `fill`: the Cloudflare build (vinext) gives a `fill` image no srcSet and
+            serves it 360px wide, which looks badly blurred stretched across the screen. */}
+        <Image src={ph.src} alt="" width={ph.w} height={ph.h} sizes="(min-width:768px) 100vw, 150vw" quality={85} className="absolute inset-0 size-full object-cover" style={{ objectPosition: "50% 45%" }} />
       </Parallax>
       <div aria-hidden className="relative -mt-16 h-16 bg-gradient-to-t from-navy to-transparent md:hidden" />
       {/* Light touch: darken only behind the heading (top left) and behind the four areas (bottom), so the faces stay clear. */}

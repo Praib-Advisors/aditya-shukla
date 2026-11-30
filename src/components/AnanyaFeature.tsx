@@ -2,10 +2,9 @@ import Image from "next/image";
 import type { Lang } from "@/lib/i18n";
 import { TextLink } from "@/components/parts";
 import { Reveal } from "@/components/Reveal";
-import { Parallax } from "@/components/Parallax";
 
 /**
- * The Ananya Foundation feature: a photograph on one side, the foundation's details on a navy panel on the
+ * The Ananya Foundation feature: an illustration on one side, the foundation's details on a navy panel on the
  * other. Everything stated here comes from Dr. Shukla's CV and biodata: the foundation's name, that he founded
  * it, that it is a non-profit organisation and that its stated purpose is women's empowerment.
  */
@@ -21,31 +20,26 @@ export function AnanyaFeature({ lang, link = false, as: Tag = "h2" }: { lang: La
   return (
     <section className="bg-[#F7F3EC]">
       <div className="wrap py-20 md:py-28">
-        <div className="grid lg:grid-cols-12 lg:items-stretch">
-          <Reveal variant="mask" className="relative lg:col-span-6 lg:col-start-1 lg:row-start-1">
-            {/* The photograph runs the full height of the panel beside it; a thin gold frame sits offset behind it. */}
-            <div className="relative h-full">
+        <div className="grid lg:grid-cols-12">
+          <Reveal variant="mask" className="relative lg:col-span-6 lg:col-start-1 lg:row-start-1 lg:self-center">
+            {/* The illustration is shown whole, in its own proportions, so the words drawn into it are never cut off;
+                a thin gold frame sits offset behind it. */}
+            <div className="relative">
               <span aria-hidden className="absolute -bottom-3 -left-3 top-3 right-3 hidden border border-[#B58A43]/60 lg:block" />
-              <div className="relative z-10 h-full shadow-[0_40px_70px_-40px_rgba(23,43,64,.6)]">
-                <Parallax className="aspect-[4/3] bg-[#E8E0D2] lg:aspect-auto lg:h-full lg:min-h-[34rem]">
-                  <Image
-                    src="/photos/women-empowerment-circle.jpg"
-                    alt={t("Women sitting in a circle outdoors at an Ananya Foundation women empowerment programme, smiling and taking notes", "अनन्या फाउंडेशन के महिला सशक्तिकरण कार्यक्रम में बाहर घेरा बनाकर बैठी, मुस्कुराती और नोट्स लिखती महिलाएँ")}
-                    fill
-                    sizes="(min-width:1024px) 48vw, 92vw"
-                    quality={85}
-                    className="object-cover object-[62%_45%] contrast-[1.05] saturate-[1.08]"
-                  />
-                </Parallax>
-                <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-navy/70 to-transparent" />
-                <span className="absolute bottom-12 left-6 right-6 font-serif lg:bottom-5 text-lg italic text-ivory sm:text-xl">
-                  {t("Women's empowerment programme", "महिला सशक्तिकरण कार्यक्रम")}
-                </span>
-              </div>
+              {/* width and height, not `fill`: the Cloudflare build (vinext) serves a `fill` image 360px wide. */}
+              <Image
+                src="/photos/women-empowerment-illustration.jpg"
+                alt={t("Illustration of women of different backgrounds standing together, with the words “Women Empowerment”", "विभिन्न पृष्ठभूमियों की महिलाओं का एक साथ खड़े होने का चित्रण, साथ में “Women Empowerment” शब्द")}
+                width={1024}
+                height={595}
+                sizes="(min-width:1024px) 50vw, 100vw"
+                quality={85}
+                className="relative z-10 h-auto w-full shadow-[0_40px_70px_-40px_rgba(23,43,64,.6)]"
+              />
             </div>
           </Reveal>
 
-          <Reveal variant="left" delay={200} className="relative z-10 -mt-8 mx-4 sm:mx-10 lg:col-span-6 lg:col-start-7 lg:row-start-1 lg:mx-0 lg:mt-0">
+          <Reveal variant="left" delay={200} className="relative z-10 mt-5 mx-4 sm:mx-10 lg:col-span-6 lg:col-start-7 lg:row-start-1 lg:mx-0 lg:mt-0">
             <div className="border border-[#B58A43]/30 bg-[#E8E0D2] p-8 text-navy shadow-[0_40px_80px_-44px_rgba(23,43,64,.5)] sm:p-12 lg:py-14 lg:pl-14 lg:pr-12">
               <p className="font-serif text-lg italic text-[#8a6b3a]">{t("Social initiatives", "सामाजिक पहल")}</p>
               <Tag className="mt-3 text-[clamp(2.1rem,4.2vw,3.5rem)] leading-[1.08]">
