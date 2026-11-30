@@ -21,21 +21,32 @@ export function AnanyaFeature({ lang, link = false, as: Tag = "h2" }: { lang: La
     <section className="bg-[#F7F3EC]">
       <div className="wrap py-20 md:py-28">
         <div className="grid lg:grid-cols-12">
-          <Reveal variant="mask" className="relative lg:col-span-6 lg:col-start-1 lg:row-start-1 lg:self-center">
-            {/* The illustration is shown whole, in its own proportions, so the words drawn into it are never cut off;
-                a thin gold frame sits offset behind it. */}
-            <div className="relative">
+          <Reveal variant="mask" className="relative lg:col-span-6 lg:col-start-1 lg:row-start-1">
+            {/* The illustration, with a thin gold frame offset behind it. Below lg it is the artwork as supplied. From lg
+                up it runs the full height of the card beside it, which is much taller than the artwork is: stretching or
+                cropping it would cut the words and the faces, so its three parts (cut out by
+                scripts/split_women_art.py) are laid out again on the same background colour and sized to fit.
+                Images have width and height, not `fill`: the Cloudflare build (vinext) serves a `fill` image 360px wide. */}
+            <div className="relative h-full" role="img" aria-label={t("Illustration of women of different backgrounds standing together, with the words “Women Empowerment”", "विभिन्न पृष्ठभूमियों की महिलाओं का एक साथ खड़े होने का चित्रण, साथ में “Women Empowerment” शब्द")}>
               <span aria-hidden className="absolute -bottom-3 -left-3 top-3 right-3 hidden border border-[#B58A43]/60 lg:block" />
-              {/* width and height, not `fill`: the Cloudflare build (vinext) serves a `fill` image 360px wide. */}
               <Image
                 src="/photos/women-empowerment-illustration.jpg"
-                alt={t("Illustration of women of different backgrounds standing together, with the words “Women Empowerment”", "विभिन्न पृष्ठभूमियों की महिलाओं का एक साथ खड़े होने का चित्रण, साथ में “Women Empowerment” शब्द")}
+                alt=""
                 width={1024}
                 height={595}
-                sizes="(min-width:1024px) 50vw, 100vw"
+                sizes="100vw"
                 quality={85}
-                className="relative z-10 h-auto w-full shadow-[0_40px_70px_-40px_rgba(23,43,64,.6)]"
+                className="relative z-10 h-auto w-full shadow-[0_40px_70px_-40px_rgba(23,43,64,.6)] lg:hidden"
               />
+              <div className="relative z-10 hidden h-full min-h-[36rem] flex-col overflow-hidden bg-[#EDCEB2] shadow-[0_40px_70px_-40px_rgba(23,43,64,.6)] lg:flex">
+                <span aria-hidden className="absolute -right-1/4 -top-[12%] aspect-square w-3/4 rounded-full bg-[#F8E6D8]" />
+                <span aria-hidden className="absolute -bottom-[18%] -left-1/4 aspect-square w-[110%] rounded-full bg-[#F8E6D8]/70" />
+                <Image src="/photos/women-title.png" alt="" width={493} height={158} sizes="40vw" quality={85} className="relative mx-auto mt-[9%] h-auto w-[84%]" />
+                <div className="relative mt-6 min-h-0 flex-1">
+                  <Image src="/photos/women-group.png" alt="" width={477} height={595} sizes="50vw" quality={85} className="absolute inset-0 size-full object-contain object-left-bottom" />
+                  <Image src="/photos/women-march.png" alt="" width={359} height={238} sizes="20vw" quality={85} className="absolute bottom-3 right-2 h-auto w-[30%]" />
+                </div>
+              </div>
             </div>
           </Reveal>
 
